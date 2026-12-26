@@ -8,10 +8,18 @@
   <script defer src="app.js"></script>
 </head>
 <body>
-  <header><strong><span>◩</span> Pliego</strong><time></time></header>
+  <header>
+    <strong><span>◩</span> Pliego</strong>
+    <div class="referencia">
+      <time></time>
+      <label>Número de cotización
+        <input id="folio" form="cotizacion" required pattern=".*\S.*" maxlength="20" autocomplete="off">
+      </label>
+    </div>
+  </header>
   <main>
     <h1>Cotizador comercial</h1>
-    <form>
+    <form id="cotizacion">
       <section>
         <label>Cliente o razón social<input required maxlength="60" value="Estudio Jacaranda"></label>
         <button type="button" id="direccion" aria-expanded="false" aria-controls="editor">＋ Agregar domicilio fiscal</button>

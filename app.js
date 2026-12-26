@@ -67,3 +67,9 @@ botonDireccion.onclick = () => {
   mostrarDireccion();
   if (!editor.hidden) direccion.focus();
 };
+
+const ahora = new Date();
+const marca = [ahora.getFullYear(), ahora.getMonth() + 1, ahora.getDate(),
+  ahora.getHours(), ahora.getMinutes(), ahora.getSeconds()]
+  .map(valor => String(valor).padStart(2, '0')).join('');
+buscar('#folio').value = 'COT-' + marca.slice(0, 8) + '-' + marca.slice(8);
