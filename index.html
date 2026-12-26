@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotizador comercial · Pliego</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><strong><span>◩</span> Pliego</strong><time></time></header>
+  <main>
+    <h1>Cotizador comercial</h1>
+    <form>
+      <section>
+        <label>Cliente<input required maxlength="60" value="Estudio Jacaranda"></label>
+        <h2>Productos y servicios</h2>
+        <div id="filas"></div>
+        <button type="button" id="agregar">＋ Agregar concepto</button>
+      </section>
+      <aside>
+        <h2>Resumen</h2>
+        <p>Subtotal <output id="subtotal"></output></p>
+        <label>IVA (%) <input id="iva" type="number" min="0" max="100" step="0.01" required value="16"></label>
+        <p>Impuesto <output id="impuesto"></output></p>
+        <hr>
+        Total en MXN
+        <output aria-live="polite" id="total"></output>
+        <button>Imprimir o guardar PDF</button>
+      </aside>
+    </form>
+  </main>
+  <template>
+    <div class="fila">
+      <label>Concepto<input required maxlength="40"></label>
+      <label>Cantidad<input type="number" min="1" max="9999" required></label>
+      <label>Precio unitario<input type="number" min="0" max="999999.99" step="0.01" required></label>
+      <output></output>
+      <button type="button" aria-label="Eliminar concepto">×</button>
+    </div>
+  </template>
+</body>
+</html>
