@@ -13,7 +13,12 @@
     <h1>Cotizador comercial</h1>
     <form>
       <section>
-        <label>Cliente<input required maxlength="60" value="Estudio Jacaranda"></label>
+        <label>Cliente o razón social<input required maxlength="60" value="Estudio Jacaranda"></label>
+        <button type="button" id="direccion" aria-expanded="false" aria-controls="editor">＋ Agregar domicilio fiscal</button>
+        <label id="editor" hidden>Domicilio fiscal de la razón social
+          <textarea rows="3" maxlength="300" placeholder="Calle y número, colonia, código postal, municipio y estado"></textarea>
+        </label>
+        <div id="domicilio"></div>
         <h2>Productos y servicios</h2>
         <div id="filas"></div>
         <button type="button" id="agregar">＋ Agregar concepto</button>

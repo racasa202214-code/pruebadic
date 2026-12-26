@@ -46,3 +46,24 @@ buscar('form').onsubmit = evento => {
   evento.preventDefault();
   window.print();
 };
+
+const botonDireccion = buscar('#direccion');
+const editor = buscar('#editor');
+const direccion = buscar('#editor textarea');
+const domicilio = buscar('#domicilio');
+
+function mostrarDireccion() {
+  const texto = direccion.value.trim();
+  domicilio.textContent = texto ? 'Domicilio fiscal: ' + texto : '';
+  botonDireccion.textContent = editor.hidden
+    ? (texto ? 'Editar domicilio fiscal' : '＋ Agregar domicilio fiscal')
+    : 'Listo';
+}
+
+direccion.oninput = mostrarDireccion;
+botonDireccion.onclick = () => {
+  editor.hidden = !editor.hidden;
+  botonDireccion.setAttribute('aria-expanded', String(!editor.hidden));
+  mostrarDireccion();
+  if (!editor.hidden) direccion.focus();
+};
